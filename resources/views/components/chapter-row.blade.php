@@ -14,7 +14,9 @@
     @if ($chapter->summary)
         <span class="text-gray-400 text-sm truncate max-w-xs">{{ $chapter->summary }}</span>
     @endif
-    <a href="{{ route('chapters.figures.index', $chapter) }}" class="ml-auto text-blue-600 hover:underline text-sm">{{ $chapter->figures()->count() }} chiffre(s)</a>
+    @php($link = route('pro.show', ['section' => $chapter->section, 'lang' => $chapter->lang]).'#chapitre-'.$chapter->id)
+    <button type="button" class="ml-auto text-blue-600 hover:underline text-sm" title="{{ $link }}" x-data="{ copied: false }" x-on:click="navigator.clipboard.writeText(@js($link)); copied = true; setTimeout(() => copied = false, 1500)" x-text="copied ? 'Lien copié !' : 'Copier le lien'">Copier le lien</button>
+    <a href="{{ route('chapters.figures.index', $chapter) }}" class=" text-blue-600 hover:underline text-sm">{{ $chapter->figures()->count() }} chiffre(s)</a>
     <form action="{{ route('chapters.destroy', $chapter) }}" method="post">
         @csrf
         @method('delete')

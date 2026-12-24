@@ -64,6 +64,7 @@ class ChapterController extends Controller
             'kind' => ['sometimes', 'required', Rule::enum(BlockKind::class)],
             'films_visible' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:5'],
             'open' => ['sometimes', 'required', 'boolean'],
+            'expanded' => ['sometimes', 'required', 'boolean'],
             'parent_id' => ['nullable', 'integer', $this->parentRule($section)],
             'body' => ['nullable', 'string'],
         ]);
@@ -90,6 +91,7 @@ class ChapterController extends Controller
             'kind' => ['sometimes', 'required', Rule::enum(BlockKind::class)],
             'films_visible' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:5'],
             'open' => ['sometimes', 'required', 'boolean'],
+            'expanded' => ['sometimes', 'required', 'boolean'],
             'parent_id' => ['sometimes', 'nullable', 'integer', $this->parentRule($chapter->section, $chapter)],
             'body' => ['sometimes', 'nullable', 'string'],
             'order' => ['sometimes', 'required', 'integer'],

@@ -23,6 +23,7 @@ class Chapter extends Model
         return [
             'kind' => BlockKind::class,
             'open' => 'boolean',
+            'expanded' => 'boolean',
         ];
     }
 

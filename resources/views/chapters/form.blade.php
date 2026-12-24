@@ -56,6 +56,16 @@
         </label>
         @error('open')<div class="text-red-500">{{ $message }}</div>@enderror
 
+        <label class="flex items-start gap-2">
+            <input type="hidden" name="expanded" value="0">
+            <input type="checkbox" name="expanded" value="1" @checked(old('expanded', $chapter->expanded ?? false)) class="mt-1 rounded border-gray-300">
+            <span>
+                D&eacute;pli&eacute; &agrave; l'arriv&eacute;e sur la page
+                <span class="block text-sm text-gray-500">L'accord&eacute;on s'affiche d&eacute;j&agrave; ouvert, et le visiteur peut le refermer. Sans effet si &laquo;&nbsp;Toujours ouvert&nbsp;&raquo; est coch&eacute;.</span>
+            </span>
+        </label>
+        @error('expanded')<div class="text-red-500">{{ $message }}</div>@enderror
+
         <div>
             <label for="kind" class="block font-medium mb-1">Ce que le bloc affiche</label>
             <select name="kind" id="kind" class="w-full border-gray-200 shadow rounded-md">

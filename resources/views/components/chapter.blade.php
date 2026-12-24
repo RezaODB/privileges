@@ -1,8 +1,23 @@
-@props(['title', 'body', 'number' => null, 'summary' => null, 'children' => null, 'films' => null, 'open' => false])
+@props(['title', 'body', 'number' => null, 'summary' => null, 'children' => null, 'films' => null, 'open' => false, 'anchor' => null])
 
 @php($subChapters = $children ?? collect())
+{{-- A link ending in #chapitre-<id> unfolds this accordion (or the parent of that sub-chapter) and scrolls to it. --}}
+@php($anchors = $anchor ? [$anchor, ...$subChapters->map(fn ($subChapter) => 'chapitre-'.$subChapter->id)->all()] : [])
 
-<div class="font-mono mb-4 px-2 sm:px-8" x-data="{ open: {{ $open ? 'true' : 'false' }} }">
+<div @if ($anchor) id="{{ $anchor }}" @endif class="font-mono mb-4 px-2 sm:px-8 scroll-mt-8"
+    x-data="{
+        open: @js((bool) $open),
+        anchors: @js($anchors),
+        reveal() {
+            const target = location.hash.slice(1);
+            if (! this.anchors.includes(target)) return;
+            this.open = true;
+            this.$dispatch('reveal-chapter', target);
+            this.$nextTick(() => document.getElementById(target)?.scrollIntoView());
+        },
+    }"
+    x-init="reveal()"
+    x-on:hashchange.window="reveal()">
 
     <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-zinc-800 border-b-2 pb-4 cursor-pointer" x-on:click="open = !open">
         @if ($number)
@@ -23,11 +38,11 @@
         </div>
 
         @if ($subChapters->isNotEmpty())
-            <div x-data="{ child: null }" class="pb-12">
+            <div x-data="{ child: null }" x-on:reveal-chapter.window="const id = Number($event.detail.replace('chapitre-', '')); if (@js($subChapters->pluck('id')->all()).includes(id)) child = id" class="pb-12">
 
                 <div class="flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-zinc-800">
                     @foreach ($subChapters as $subChapter)
-                        <button type="button" class="group flex-1 flex flex-col items-start text-left py-4 sm:py-0 sm:px-6 sm:first:pl-0 sm:last:pr-0" x-on:click="child = child === {{ $subChapter->id }} ? null : {{ $subChapter->id }}">
+                        <button type="button" id="chapitre-{{ $subChapter->id }}" class="scroll-mt-8 group flex-1 flex flex-col items-start text-left py-4 sm:py-0 sm:px-6 sm:first:pl-0 sm:last:pr-0" x-on:click="child = child === {{ $subChapter->id }} ? null : {{ $subChapter->id }}">
                             @if ($subChapter->number)
                                 <div class="text-sm mb-1">{{ $subChapter->number }}</div>
                             @endif

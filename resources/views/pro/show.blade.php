@@ -24,7 +24,7 @@
             @if ($chapter->open)
                 <x-block :chapter="$chapter" :slides="$slides" :podcasts="$podcasts" />
             @else
-                <x-chapter :title="$chapter->title" :body="$chapter->body" :number="$chapter->number" :summary="$chapter->summary" :children="$chapter->children" :films="$chapter->displayedFilms()" />
+                <x-chapter :title="$chapter->title" :body="$chapter->body" :number="$chapter->number" :summary="$chapter->summary" :children="$chapter->children" :films="$chapter->displayedFilms()" :open="$chapter->expanded" :anchor="'chapitre-'.$chapter->id" />
             @endif
         @endforeach
     </div>

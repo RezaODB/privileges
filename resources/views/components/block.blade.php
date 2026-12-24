@@ -2,7 +2,11 @@
 
 @php($films = $chapter->displayedFilms())
 
-<section class="font-mono px-2 sm:px-8 py-12 border-t-2 border-zinc-800 first:border-t-0 first:pt-0">
+{{-- No rule of its own after a chapter: the chapter's underline already separates them.
+     Between two blocks, the rule sits inside the side padding, like the chapters' lines. --}}
+<section class="font-mono px-2 sm:px-8 py-12 first:pt-0 [section+&]:pt-0">
+
+    <div class="border-zinc-800 [section+section>&]:border-t-2 [section+section>&]:pt-12">
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
 
@@ -57,6 +61,8 @@
             @endswitch
 
         </div>
+
+    </div>
 
     </div>
 

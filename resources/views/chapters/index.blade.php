@@ -11,9 +11,9 @@
                     <a href="{{ route('sections.chapters.create', $section) }}" class="px-4 py-2 bg-green-600 rounded-md text-white inline-block">Create</a>
                     <div class="divide-y">
                         @foreach ($chapters as $item)
-                            <x-chapter-row :chapter="$item" />
+                            <x-chapter-row :chapter="$item" :section="$section" />
                             @foreach ($item->children as $child)
-                                <x-chapter-row :chapter="$child" nested />
+                                <x-chapter-row :chapter="$child" :section="$section" nested />
                             @endforeach
                         @endforeach
                     </div>

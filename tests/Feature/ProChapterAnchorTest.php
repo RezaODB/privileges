@@ -59,3 +59,15 @@ it('sets the text of a carousel block beside the carousel', function () {
     expect($content)->toContain('md:grid-cols-2 gap-8 items-start');
     expect(strpos($content, 'aspect-ratio'))->toBeLessThan(strpos($content, 'uploads/editor/a.png'));
 });
+
+it('lists chapters in the admin with a link to copy for each', function () {
+    $section = Section::factory()->create(['slug' => 'cadre-theorique']);
+    $first = Chapter::factory()->for($section)->create(['lang' => 'fr', 'title' => 'Un']);
+    Chapter::factory()->for($section)->create(['lang' => 'fr', 'title' => 'Deux']);
+    Chapter::factory()->for($section)->create(['lang' => 'fr', 'title' => 'Sous', 'parent_id' => $first->id]);
+
+    $this->actingAs(makeChapterAdmin())
+        ->get(route('sections.chapters.index', $section))
+        ->assertOk()
+        ->assertSee('cadre-theorique?lang=fr#chapitre-'.$first->id, escape: false);
+});
